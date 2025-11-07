@@ -75,24 +75,13 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-6">
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-white">Campaign Details</h2>
-        {hasPrediction && (
-          <button
-            type="button"
-            onClick={handleReset}
-            className="text-blue-300 hover:text-blue-200 text-sm"
-          >
-            New Analysis
-          </button>
-        )}
-      </div>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      {/* Form header is now in App.jsx, removed duplicate */}
 
       {/* Project Info */}
-      <div className="space-y-4">
+      <div className="space-y-3">
         <div>
-          <label className="block text-white/80 text-sm font-medium mb-2">
+          <label className="block text-gray-700 text-xs font-medium mb-1.5">
             Project Name *
           </label>
           <input
@@ -101,13 +90,13 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
             value={formData.name}
             onChange={handleChange}
             required
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
             placeholder="Enter your project name"
           />
         </div>
 
         <div>
-          <label className="block text-white/80 text-sm font-medium mb-2">
+          <label className="block text-gray-700 text-xs font-medium mb-1.5">
             Project Description *
           </label>
           <textarea
@@ -116,7 +105,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
             onChange={handleChange}
             required
             rows="3"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-white/50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none text-sm"
             placeholder="Describe your project in 1-2 sentences..."
           />
         </div>
@@ -125,7 +114,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       {/* Funding & Duration */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-white/80 text-sm font-medium mb-2">
+          <label className="block text-gray-700 text-xs font-medium mb-1.5">
             Funding Goal ($)
           </label>
           <input
@@ -135,12 +124,12 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
             onChange={handleChange}
             min="0"
             step="100"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
           />
         </div>
 
         <div>
-          <label className="block text-white/80 text-sm font-medium mb-2">
+          <label className="block text-gray-700 text-xs font-medium mb-1.5">
             Campaign Duration (Days)
           </label>
           <input
@@ -150,7 +139,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
             onChange={handleChange}
             min="1"
             max="90"
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
           />
         </div>
       </div>
@@ -158,14 +147,14 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       {/* Category & Country */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-white/80 text-sm font-medium mb-2">
+          <label className="block text-gray-700 text-xs font-medium mb-1.5">
             Category
           </label>
           <select
             name="category"
             value={formData.category}
             onChange={handleChange}
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
           >
             {categories.map(cat => (
               <option key={cat} value={cat} className="bg-gray-800">{cat}</option>
@@ -174,14 +163,14 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
         </div>
 
         <div>
-          <label className="block text-white/80 text-sm font-medium mb-2">
+          <label className="block text-gray-700 text-xs font-medium mb-1.5">
             Country
           </label>
           <select
             name="country"
             value={formData.country}
             onChange={handleChange}
-            className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
           >
             {countries.map(country => (
               <option key={country} value={country} className="bg-gray-800">{country}</option>
@@ -191,15 +180,18 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       </div>
 
       {/* Creator Profile Section - HIGH IMPACT */}
-      <div className="border-t border-white/20 pt-6">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-          <span className="bg-green-500 text-white text-xs px-2 py-1 rounded mr-2">HIGH IMPACT</span>
-          👤 Creator Profile
-        </h3>
+      <div className="border-t border-gray-200 pt-4 mt-4">
+        <div className="bg-gradient-to-r from-emerald-500/20 to-teal-500/20 backdrop-blur-sm rounded-lg p-3 mb-3 border border-emerald-400/30">
+          <h3 className="text-base font-bold text-white mb-0.5 flex items-center">
+            <span className="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full mr-2 font-bold shadow-lg">HIGH</span>
+            <span className="text-white drop-shadow-lg">👤 Creator Profile</span>
+          </h3>
+          <p className="text-white/90 text-xs ml-16">Strong creator credibility significantly boosts success</p>
+        </div>
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Projects You've Backed
               </label>
               <input
@@ -208,12 +200,12 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 value={formData.creator_backed_projects}
                 onChange={handleChange}
                 min="0"
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 placeholder="0"
               />
             </div>
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Projects You've Created
               </label>
               <input
@@ -222,13 +214,13 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 value={formData.creator_created_projects}
                 onChange={handleChange}
                 min="0"
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 placeholder="0"
               />
             </div>
           </div>
           <div className="flex flex-wrap gap-4">
-            <label className="flex items-center space-x-2 text-white/80">
+            <label className="flex items-center space-x-2 text-gray-700">
               <input
                 type="checkbox"
                 name="creator_has_avatar"
@@ -238,7 +230,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
               />
               <span>I have a profile photo</span>
             </label>
-            <label className="flex items-center space-x-2 text-white/80">
+            <label className="flex items-center space-x-2 text-gray-700">
               <input
                 type="checkbox"
                 name="creator_has_bio"
@@ -253,15 +245,18 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       </div>
 
       {/* Media Quality Section - HIGH IMPACT */}
-      <div className="border-t border-white/20 pt-6">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-          <span className="bg-green-500 text-white text-xs px-2 py-1 rounded mr-2">HIGH IMPACT</span>
-          🎥 Campaign Media
-        </h3>
+      <div className="border-t border-gray-200 pt-4 mt-4">
+        <div className="bg-gradient-to-r from-emerald-500/20 to-teal-500/20 backdrop-blur-sm rounded-lg p-3 mb-3 border border-emerald-400/30">
+          <h3 className="text-base font-bold text-white mb-0.5 flex items-center">
+            <span className="bg-emerald-500 text-white text-xs px-2 py-0.5 rounded-full mr-2 font-bold shadow-lg">HIGH</span>
+            <span className="text-white drop-shadow-lg">🎥 Campaign Media</span>
+          </h3>
+          <p className="text-white/90 text-xs ml-16">Quality visuals increase funding by up to 85%</p>
+        </div>
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Number of Images
               </label>
               <input
@@ -271,19 +266,19 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 onChange={handleChange}
                 min="0"
                 max="20"
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 placeholder="0-20"
               />
             </div>
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Media Quality
               </label>
               <select
                 name="media_quality"
                 value={formData.media_quality}
                 onChange={handleChange}
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
               >
                 <option value="low" className="bg-gray-800">Basic Quality</option>
                 <option value="medium" className="bg-gray-800">Good Quality</option>
@@ -291,7 +286,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
               </select>
             </div>
           </div>
-          <label className="flex items-center space-x-2 text-white/80">
+          <label className="flex items-center space-x-2 text-gray-700 text-sm">
             <input
               type="checkbox"
               name="has_video"
@@ -305,15 +300,18 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       </div>
 
       {/* Reward Structure Section - MEDIUM IMPACT */}
-      <div className="border-t border-white/20 pt-6">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-          <span className="bg-yellow-500 text-white text-xs px-2 py-1 rounded mr-2">MEDIUM IMPACT</span>
-          🎁 Reward Structure
-        </h3>
+      <div className="border-t border-gray-200 pt-4 mt-4">
+        <div className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-sm rounded-lg p-3 mb-3 border border-amber-400/30">
+          <h3 className="text-base font-bold text-white mb-0.5 flex items-center">
+            <span className="bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full mr-2 font-bold shadow-lg">MEDIUM</span>
+            <span className="text-white drop-shadow-lg">🎁 Reward Structure</span>
+          </h3>
+          <p className="text-white/90 text-xs ml-16">Well-designed rewards attract more backers</p>
+        </div>
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Number of Reward Tiers
               </label>
               <input
@@ -323,12 +321,12 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 onChange={handleChange}
                 min="1"
                 max="15"
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 placeholder="3-8 optimal"
               />
             </div>
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Lowest Reward Price ($)
               </label>
               <input
@@ -337,12 +335,12 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 value={formData.lowest_reward_price}
                 onChange={handleChange}
                 min="1"
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 placeholder="$5-$25"
               />
             </div>
           </div>
-          <label className="flex items-center space-x-2 text-white/80">
+          <label className="flex items-center space-x-2 text-gray-700 text-sm">
             <input
               type="checkbox"
               name="has_early_bird"
@@ -356,15 +354,18 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       </div>
 
       {/* Launch Planning Section - MEDIUM IMPACT */}
-      <div className="border-t border-white/20 pt-6">
-        <h3 className="text-lg font-semibold text-white mb-4 flex items-center">
-          <span className="bg-yellow-500 text-white text-xs px-2 py-1 rounded mr-2">MEDIUM IMPACT</span>
-          🚀 Launch Planning
-        </h3>
+      <div className="border-t border-gray-200 pt-4 mt-4">
+        <div className="bg-gradient-to-r from-amber-500/20 to-orange-500/20 backdrop-blur-sm rounded-lg p-3 mb-3 border border-amber-400/30">
+          <h3 className="text-base font-bold text-white mb-0.5 flex items-center">
+            <span className="bg-amber-500 text-white text-xs px-2 py-0.5 rounded-full mr-2 font-bold shadow-lg">MEDIUM</span>
+            <span className="text-white drop-shadow-lg">🚀 Launch Planning</span>
+          </h3>
+          <p className="text-white/90 text-xs ml-16">Preparation and audience building matter</p>
+        </div>
         <div className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Preparation Days
               </label>
               <input
@@ -373,12 +374,12 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 value={formData.preparation_days}
                 onChange={handleChange}
                 min="0"
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 placeholder="14+ recommended"
               />
             </div>
             <div>
-              <label className="block text-white/80 text-sm font-medium mb-2">
+              <label className="block text-gray-700 text-xs font-medium mb-1.5">
                 Social Media Followers
               </label>
               <input
@@ -387,12 +388,12 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 value={formData.social_media_followers}
                 onChange={handleChange}
                 min="0"
-                className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 placeholder="Total across platforms"
               />
             </div>
           </div>
-          <label className="flex items-center space-x-2 text-white/80">
+          <label className="flex items-center space-x-2 text-gray-700 text-sm">
             <input
               type="checkbox"
               name="has_external_website"
@@ -406,15 +407,15 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       </div>
 
       {/* Advanced Options */}
-      <div className="border-t border-white/20 pt-4">
+      <div className="border-t border-gray-200 pt-3 mt-3">
         <details className="group">
-          <summary className="cursor-pointer text-white/80 font-medium hover:text-white">
+          <summary className="cursor-pointer text-gray-700 font-medium hover:text-gray-900">
             Additional Options
           </summary>
           <div className="mt-4 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label className="block text-white/80 text-sm font-medium mb-2">
+                <label className="block text-gray-700 text-xs font-medium mb-1.5">
                   Already Pledged ($)
                 </label>
                 <input
@@ -423,12 +424,12 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                   value={formData.pledged}
                   onChange={handleChange}
                   min="0"
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 />
               </div>
 
               <div>
-                <label className="block text-white/80 text-sm font-medium mb-2">
+                <label className="block text-gray-700 text-xs font-medium mb-1.5">
                   Current Backers
                 </label>
                 <input
@@ -437,13 +438,13 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                   value={formData.backers_count}
                   onChange={handleChange}
                   min="0"
-                  className="w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-3 py-2 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 />
               </div>
             </div>
 
             <div className="flex space-x-6">
-              <label className="flex items-center space-x-2 text-white/80">
+              <label className="flex items-center space-x-2 text-gray-700">
                 <input
                   type="checkbox"
                   name="staff_pick"
@@ -454,7 +455,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
                 <span>Staff Pick</span>
               </label>
 
-              <label className="flex items-center space-x-2 text-white/80">
+              <label className="flex items-center space-x-2 text-gray-700">
                 <input
                   type="checkbox"
                   name="spotlight"
@@ -473,7 +474,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold py-4 px-6 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:ring-offset-gray-900"
+        className="w-full bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
       >
         {loading ? (
           <span className="flex items-center justify-center">
@@ -489,7 +490,7 @@ const InputForm = ({ onSubmit, onReset, loading, hasPrediction }) => {
       </button>
 
       {/* Quick Tips */}
-      <div className="text-xs text-white/60 space-y-1">
+      <div className="text-xs text-gray-600 space-y-1">
         <p>💡 Tip: Campaigns of 30-45 days tend to perform best</p>
         <p>💡 Tip: Goals under $20,000 have higher success rates</p>
         <p>💡 Tip: Detailed descriptions with images improve credibility</p>

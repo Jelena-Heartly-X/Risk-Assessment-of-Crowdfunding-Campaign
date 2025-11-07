@@ -10,8 +10,10 @@
 }
 
 :root {
+  /* Enhanced Theme Colors */
   --primary: #6366f1;
   --primary-dark: #4f46e5;
+  --primary-light: #818cf8;
   --secondary: #10b981;
   --accent: #f59e0b;
   --danger: #ef4444;
@@ -19,10 +21,23 @@
   --warning: #f59e0b;
   --gradient-start: #667eea;
   --gradient-end: #764ba2;
-  --glass-bg: rgba(255, 255, 255, 0.1);
-  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.25);
   --text-primary: #1f2937;
   --text-secondary: #6b7280;
+  --text-light: #f9fafb;
+  --text-on-glass: #ffffff;
+  
+  /* Card backgrounds for better visibility */
+  --card-bg: rgba(255, 255, 255, 0.98);
+  --card-border: rgba(229, 231, 235, 0.5);
+  --card-shadow: 0 10px 40px rgba(0, 0, 0, 0.12);
+  
+  /* Enhanced contrast for inputs */
+  --input-bg: rgba(255, 255, 255, 0.95);
+  --input-border: rgba(209, 213, 219, 0.5);
+  --input-text: #111827;
+  --input-placeholder: #9ca3af;
 }
 
 body {
@@ -448,4 +463,147 @@ input:-webkit-autofill:active {
   background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
   pointer-events: none;
   z-index: -1;
+}
+
+/* Enhanced visibility classes */
+.text-visible-white {
+  color: #ffffff !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.text-visible-dark {
+  color: #111827 !important;
+}
+
+.bg-visible-card {
+  background: var(--card-bg) !important;
+  box-shadow: var(--card-shadow) !important;
+}
+
+/* Radar chart container improvements */
+.radar-chart-container {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Enhanced input visibility */
+input, textarea, select {
+  color: var(--input-text) !important;
+  background: var(--input-bg) !important;
+}
+
+input::placeholder, textarea::placeholder {
+  color: var(--input-placeholder) !important;
+}
+
+/* Ensure text on glass elements is visible */
+.glass-effect .text-white {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Better contrast for charts */
+canvas {
+  background: transparent !important;
+}
+
+/* Enhanced feature importance bars */
+.feature-bar {
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+/* Risk indicator enhancements */
+.risk-indicator {
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Range Slider Styles for Visibility */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Slider Track */
+input[type="range"]::-webkit-slider-track {
+  height: 12px;
+  border-radius: 6px;
+}
+
+input[type="range"]::-moz-range-track {
+  height: 12px;
+  border-radius: 6px;
+}
+
+/* Slider Thumb - IMPORTANT FOR VISIBILITY */
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border: 3px solid #3b82f6;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4), 0 0 0 4px rgba(59, 130, 246, 0.1);
+  transition: all 0.2s ease;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffffff 0%, #f0f0f0 100%);
+  border: 3px solid #3b82f6;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.4), 0 0 0 4px rgba(59, 130, 246, 0.1);
+  transition: all 0.2s ease;
+}
+
+/* Hover and Active States */
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 3px 12px rgba(59, 130, 246, 0.6), 0 0 0 6px rgba(59, 130, 246, 0.15);
+  border-color: #2563eb;
+}
+
+input[type="range"]::-moz-range-thumb:hover {
+  transform: scale(1.15);
+  box-shadow: 0 3px 12px rgba(59, 130, 246, 0.6), 0 0 0 6px rgba(59, 130, 246, 0.15);
+  border-color: #2563eb;
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.5), 0 0 0 8px rgba(59, 130, 246, 0.2);
+}
+
+input[type="range"]::-moz-range-thumb:active {
+  transform: scale(1.05);
+  box-shadow: 0 1px 4px rgba(59, 130, 246, 0.5), 0 0 0 8px rgba(59, 130, 246, 0.2);
+}
+
+/* Green slider variant for duration */
+input[type="range"].slider-green::-webkit-slider-thumb {
+  border-color: #10b981;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4), 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+input[type="range"].slider-green::-moz-range-thumb {
+  border-color: #10b981;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.4), 0 0 0 4px rgba(16, 185, 129, 0.1);
+}
+
+input[type="range"].slider-green::-webkit-slider-thumb:hover {
+  border-color: #059669;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.6), 0 0 0 6px rgba(16, 185, 129, 0.15);
+}
+
+input[type="range"].slider-green::-moz-range-thumb:hover {
+  border-color: #059669;
+  box-shadow: 0 3px 12px rgba(16, 185, 129, 0.6), 0 0 0 6px rgba(16, 185, 129, 0.15);
 }

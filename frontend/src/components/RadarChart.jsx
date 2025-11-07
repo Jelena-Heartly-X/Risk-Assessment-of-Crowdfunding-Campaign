@@ -48,47 +48,60 @@ function RadarChart({ featureImportance }) {
       {
         label: 'Feature Impact (%)',
         data: values,
-        backgroundColor: 'rgba(99, 102, 241, 0.2)',
-        borderColor: 'rgba(99, 102, 241, 1)',
-        borderWidth: 2,
-        pointBackgroundColor: 'rgba(99, 102, 241, 1)',
+        backgroundColor: 'rgba(99, 102, 241, 0.35)',
+        borderColor: 'rgba(79, 70, 229, 1)',
+        borderWidth: 3,
+        pointBackgroundColor: 'rgba(79, 70, 229, 1)',
         pointBorderColor: '#fff',
+        pointBorderWidth: 3,
         pointHoverBackgroundColor: '#fff',
-        pointHoverBorderColor: 'rgba(99, 102, 241, 1)',
-        pointRadius: 4,
-        pointHoverRadius: 6,
+        pointHoverBorderColor: 'rgba(79, 70, 229, 1)',
+        pointHoverBorderWidth: 4,
+        pointRadius: 6,
+        pointHoverRadius: 8,
       },
     ],
   };
 
   const options = {
     responsive: true,
-    maintainAspectRatio: false,
+    maintainAspectRatio: true,
+    aspectRatio: 2,
     scales: {
       r: {
         beginAtZero: true,
         max: Math.max(...values) * 1.2, // Add 20% padding
+        min: 0,
         ticks: {
           stepSize: 5,
           callback: function(value) {
             return value.toFixed(0) + '%';
           },
           font: {
-            size: 11
-          }
+            size: 12,
+            weight: '600',
+            family: 'Inter, sans-serif'
+          },
+          color: '#1f2937',
+          backdropColor: 'transparent',
+          showLabelBackdrop: false
         },
         pointLabels: {
           font: {
-            size: 12,
-            weight: 'bold'
+            size: 13,
+            weight: 'bold',
+            family: 'Inter, sans-serif'
           },
-          color: '#374151'
+          color: '#111827',
+          padding: 10
         },
         grid: {
-          color: 'rgba(0, 0, 0, 0.1)',
+          color: 'rgba(99, 102, 241, 0.2)',
+          lineWidth: 2
         },
         angleLines: {
-          color: 'rgba(0, 0, 0, 0.1)',
+          color: 'rgba(99, 102, 241, 0.15)',
+          lineWidth: 1.5
         }
       },
     },
@@ -97,18 +110,28 @@ function RadarChart({ featureImportance }) {
         display: false,
       },
       tooltip: {
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
-        padding: 12,
+        enabled: true,
+        backgroundColor: 'rgba(17, 24, 39, 0.95)',
+        padding: 16,
         titleFont: {
-          size: 14,
-          weight: 'bold'
+          size: 15,
+          weight: 'bold',
+          family: 'Inter, sans-serif'
         },
         bodyFont: {
-          size: 13
+          size: 14,
+          family: 'Inter, sans-serif'
         },
+        cornerRadius: 8,
+        displayColors: true,
+        borderColor: 'rgba(99, 102, 241, 0.5)',
+        borderWidth: 2,
         callbacks: {
           label: function(context) {
             return `Impact: ${context.parsed.r.toFixed(1)}%`;
+          },
+          title: function(context) {
+            return context[0].label;
           }
         }
       },

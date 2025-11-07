@@ -87,18 +87,18 @@ function App() {
           </div>
         </div>
 
-        {/* Main Content Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-12">
+        {/* Main Content Grid - Optimized for better space usage */}
+        <div className="grid grid-cols-1 xl:grid-cols-5 gap-6 mb-12">
           {/* Input Form - Left Side */}
-          <div className="lg:col-span-1">
-            <div className="glass-card p-8 hover-lift">
-              <div className="flex items-center mb-6">
-                <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mr-4 shadow-lg">
-                  <i className="fas fa-edit text-white text-lg"></i>
+          <div className="xl:col-span-2">
+            <div className="glass-card p-6 hover-lift">
+              <div className="flex items-center mb-5">
+                <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center mr-3 shadow-lg">
+                  <i className="fas fa-edit text-white text-xl"></i>
                 </div>
                 <div>
-                  <h2 className="text-2xl font-bold text-gray-800">Campaign Details</h2>
-                  <p className="text-gray-600">Enter your project information</p>
+                  <h2 className="text-xl font-bold text-gray-800">Campaign Details</h2>
+                  <p className="text-sm text-gray-600">Enter your project information</p>
                 </div>
               </div>
               <InputForm 
@@ -135,7 +135,7 @@ function App() {
           </div>
 
           {/* Results Dashboard - Right Side */}
-          <div className="lg:col-span-2">
+          <div className="xl:col-span-3">
             {loading && (
               <div className="glass-card p-12 text-center">
                 <div className="loading-spinner mx-auto mb-6"></div>
@@ -186,7 +186,7 @@ function App() {
 
             {!prediction && !loading && !error && (
               <div className="glass-card p-12 text-center">
-                <div className="w-24 h-24 bg-gradient-primary rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
                   <i className="fas fa-chart-line text-white text-3xl"></i>
                 </div>
                 <h3 className="text-3xl font-bold text-gray-800 mb-4">Ready to Analyze Your Campaign</h3>

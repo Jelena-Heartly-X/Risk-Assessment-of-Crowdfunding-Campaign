@@ -318,7 +318,12 @@ const ComparisonCharts = ({ prediction, onNewAnalysis, originalCampaignData }) =
                 step="1000"
                 value={sliderValues.goal}
                 onChange={(e) => handleSliderChange('goal', e.target.value)}
-                className="w-full h-3 bg-gradient-to-r from-blue-200 to-blue-400 rounded-lg appearance-none cursor-pointer slider-thumb"
+                className="w-full"
+                style={{
+                  background: `linear-gradient(to right, #3b82f6 0%, #3b82f6 ${((sliderValues.goal - 1000) / (50000 - 1000)) * 100}%, #dbeafe ${((sliderValues.goal - 1000) / (50000 - 1000)) * 100}%, #dbeafe 100%)`,
+                  height: '12px',
+                  borderRadius: '6px'
+                }}
               />
               <div className="flex justify-between text-sm text-gray-500 mt-3">
                 <span className="bg-blue-100 px-2 py-1 rounded">$1K</span>
@@ -343,7 +348,12 @@ const ComparisonCharts = ({ prediction, onNewAnalysis, originalCampaignData }) =
                 step="1"
                 value={sliderValues.duration}
                 onChange={(e) => handleSliderChange('duration', e.target.value)}
-                className="w-full h-3 bg-gradient-to-r from-green-200 to-green-400 rounded-lg appearance-none cursor-pointer slider-thumb"
+                className="w-full slider-green"
+                style={{
+                  background: `linear-gradient(to right, #10b981 0%, #10b981 ${((sliderValues.duration - 7) / (90 - 7)) * 100}%, #d1fae5 ${((sliderValues.duration - 7) / (90 - 7)) * 100}%, #d1fae5 100%)`,
+                  height: '12px',
+                  borderRadius: '6px'
+                }}
               />
               <div className="flex justify-between text-sm text-gray-500 mt-3">
                 <span className="bg-green-100 px-2 py-1 rounded">7 days</span>
@@ -376,11 +386,11 @@ const ComparisonCharts = ({ prediction, onNewAnalysis, originalCampaignData }) =
             </div>
 
             {/* Staff Pick Toggle */}
-            <div className="bg-white rounded-xl p-5 border border-gray-200 shadow-sm">
+            <div className="bg-white rounded-xl p-5 border-2 border-gray-200 shadow-sm hover:border-yellow-300 transition-colors">
               <div className="flex items-center justify-between">
                 <div>
                   <label className="text-gray-800 font-semibold flex items-center">
-                    <i className="fas fa-star text-yellow-500 mr-2"></i>
+                    <i className="fas fa-star text-yellow-500 mr-2 text-lg"></i>
                     Staff Pick
                   </label>
                   <p className="text-sm text-gray-600 mt-1">Get featured on the platform</p>
@@ -392,13 +402,13 @@ const ComparisonCharts = ({ prediction, onNewAnalysis, originalCampaignData }) =
                     onChange={() => handleSliderChange('staff_pick')}
                     className="sr-only peer"
                   />
-                  <div className="w-14 h-7 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-yellow-500"></div>
+                  <div className="w-16 h-8 bg-gray-300 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-yellow-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-400 after:border-2 after:rounded-full after:h-7 after:w-7 after:transition-all after:shadow-md peer-checked:bg-gradient-to-r peer-checked:from-yellow-400 peer-checked:to-yellow-500"></div>
                 </label>
               </div>
               {sliderValues.staff_pick && (
-                <div className="mt-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-                  <p className="text-sm text-yellow-800 flex items-center">
-                    <i className="fas fa-bolt mr-2"></i>
+                <div className="mt-3 p-3 bg-gradient-to-r from-yellow-50 to-amber-50 border-2 border-yellow-300 rounded-lg">
+                  <p className="text-sm text-yellow-900 flex items-center font-medium">
+                    <i className="fas fa-bolt mr-2 text-yellow-600"></i>
                     <strong>+30% success boost!</strong> Staff picks get more visibility
                   </p>
                 </div>
